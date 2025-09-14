@@ -21,10 +21,10 @@ void setTimer2(int duration);
 void timerRun2();
 
 void setTimer3(int duration);
-void timerRun4();
+void timerRun3();
 
 void setTimer4(int duration);
-void timerRun3();
+void timerRun4();
 
 void setTimer5(int duration);
 void timerRun5();
