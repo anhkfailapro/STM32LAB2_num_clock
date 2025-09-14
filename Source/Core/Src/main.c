@@ -72,6 +72,17 @@ uint8_t matrix_buffer[8] = {
     0b10000001  //  #......#
 };
 
+uint8_t font_A[8] = { //for ex10
+    0b00111100,
+    0b01000010,
+    0b10000001,
+    0b10000001,
+    0b11111111,
+    0b10000001,
+    0b10000001,
+    0b10000001
+};
+
 const uint8_t SEG_TABLE[10] = {
   0x3F, // 0 -> 0b00111111
   0x06, // 1 -> 0b00000110
@@ -189,6 +200,18 @@ void updateLEDMatrix(int index){
 	setRowData(matrix_buffer[index]);
 	setENM(index);
 }
+
+void loadCharToBuffer(uint8_t *font) {
+    for (int i = 0; i < 8; i++) {
+        matrix_buffer[i] = font[i];
+    }
+}
+
+void shiftLeft(void) {
+    for (int i = 0; i < MAX_LED_MATRIX; i++) {
+        matrix_buffer[i] <<= 1;
+    }
+}
 /* USER CODE END 0 */
 
 /**
@@ -230,6 +253,7 @@ int main(void)
   setTimer1(25);
   setTimer2(1);
   setTimer3(1);
+  setTimer4(300);
   while (1)
   {
 	  if(timer2_flag == 1){
@@ -258,6 +282,10 @@ int main(void)
 		  updateLEDMatrix(index_led_matrix);
 		  index_led_matrix = (index_led_matrix + 1) % MAX_LED_MATRIX;
 		  setTimer3(15);
+	  }
+	  if(timer4_flag == 1){
+		  shiftLeft();
+		  setTimer4(300);
 	  }
     /* USER CODE END WHILE */
 
@@ -404,6 +432,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim){
 	timerRun1();
 	timerRun2();
 	timerRun3();
+	timerRun4();
 }
 /* USER CODE END 4 */
 
